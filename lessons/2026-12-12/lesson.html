@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Python &amp; AI — тестовый урок</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a1a2e; line-height: 1.55; font-size: 11.5pt; }
+  h1 { font-size: 20pt; margin-bottom: 2mm; }
+  .meta { color: #555; margin-bottom: 6mm; }
+  h2 { font-size: 14pt; margin-top: 7mm; border-bottom: 2px solid #3776ab; padding-bottom: 1mm; }
+  pre { background: #f4f4f8; border-left: 4px solid #ffd343; padding: 3mm 4mm; font-family: Consolas, monospace; font-size: 10.5pt; }
+  code { font-family: Consolas, monospace; background: #f4f4f8; padding: 0 1mm; }
+  .task { background: #eef6ee; border: 1px solid #b7d8b7; padding: 3mm 4mm; }
+</style>
+</head>
+<body>
+<h1>🐍 Python &amp; AI — тестовый урок</h1>
+<div class="meta">Проверка доставки: PDF на почту, печать на HP P2055dn, код в GitHub, квиз в Telegram.<br>
+Курс стартует в понедельник 14 декабря 2026 в 08:00. Занятие: 15 мин теория, 30 мин код, 15 мин квиз из 10 вопросов.</div>
+
+<h2>Пример теории: функции с подсказками типов</h2>
+<p>В первом месяце мы освежим Python на продвинутом уровне. Например, современные функции пишут с аннотациями типов — так код читается лучше, а редактор подсказывает ошибки до запуска:</p>
+<pre>def average(numbers: list[float]) -> float:
+    """Среднее арифметическое списка чисел."""
+    if not numbers:
+        raise ValueError("список пуст")
+    return sum(numbers) / len(numbers)
+
+print(average([10.0, 20.0, 30.0]))  # 20.0</pre>
+<p>Обрати внимание: функция не молча возвращает <code>0</code> для пустого списка, а честно сообщает об ошибке. Такой стиль — «fail fast» — мы будем применять весь курс, включая ML и LLM-проекты.</p>
+
+<h2>Пример задания на код</h2>
+<div class="task">
+<p><b>Задание.</b> Напиши функцию <code>top_words(text: str, n: int) -> list[str]</code>, которая возвращает <code>n</code> самых частых слов в тексте без учёта регистра и знаков препинания. Покрой её тремя тестами на pytest: обычный текст, пустая строка, равенство частот.</p>
+</div>
+
+<h2>Что дальше</h2>
+<p>Если ты читаешь это на бумаге — канал печати работает. Если в письме — работает почта. Квиз ты уже получал в Telegram, код и уроки лежат в репозитории <b>HumbleSpirit/python-ai-course</b>. До встречи в понедельник в 08:00!</p>
+</body>
+</html>
