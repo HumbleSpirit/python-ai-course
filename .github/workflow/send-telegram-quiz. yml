@@ -1,0 +1,26 @@
+name: Send Telegram quiz
+
+on:
+  push:
+    paths:
+      - "lessons/**/quiz.json"
+  workflow_dispatch:
+    inputs:
+      quiz_path:
+        description: "Path to quiz.json"
+        required: true
+        default: "lessons/2026-12-14/quiz.json"
+
+jobs:
+  send-quiz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Send quiz to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          QUIZ_PATH: ${{ inputs.quiz_path }}
+        run: python3 .github/scripts/send_quiz.py
