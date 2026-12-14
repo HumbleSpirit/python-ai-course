@@ -1,11 +1,22 @@
 # Progress
 
-| Week | Dates | Focus | Status |
+Курс идёт с абсолютного нуля (уточнено 2026-12-12): месяц 1 — Python с основ,
+темп подстраивается под реальный прогресс. Всего 130 занятий по будням,
+старт 2026-12-14, каникулярная пауза доставки 2026-12-23 – 2027-01-07.
+
+## Занятия
+
+| № | Дата | Тема | Статус |
 |---|---|---|---|
-| 1 | 14-18 Dec 2026 | Diagnostic refresher + Python core | Planned |
-| 2-4 | Dec 2026 - Jan 2027 | Advanced Python | Planned |
-| 5-8 | Jan - Feb 2027 | Data with Python | Planned |
-| 9-13 | Feb - Mar 2027 | Machine Learning | Planned |
-| 14-17 | Mar - Apr 2027 | Deep Learning | Planned |
-| 18-22 | Apr - May 2027 | LLM Applications | Planned |
-| 23-26 | May - 11 Jun 2027 | Production AI + final project | Planned |
+| 1 | 2026-12-14 | Что такое программа, print() и переменные | Доставлено |
+
+## План по месяцам
+
+| Месяц | Фокус | Статус |
+|---|---|---|
+| 1 | Python с абсолютного нуля до уверенной базы | Идёт |
+| 2 | Продолжение Python (ООП, модули, тесты) и данные: NumPy/Pandas/SQL/визуализация/статистика | Планируется |
+| 3 | ML: scikit-learn | Планируется |
+| 4 | Глубокое обучение: PyTorch | Планируется |
+| 5 | LLM/RAG/агенты | Планируется |
+| 6 | Продакшн: FastAPI/Docker/MLOps и финальный проект | Планируется |
