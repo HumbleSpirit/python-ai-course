@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Python &amp; AI — занятие 2: Числа и арифметика</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5pt; line-height: 1.55; color: #111; }
+h1 { font-size: 20pt; margin: 0 0 4mm; }
+h2 { font-size: 14pt; margin: 7mm 0 2mm; border-bottom: 1px solid #999; padding-bottom: 1mm; }
+h3 { font-size: 12pt; margin: 5mm 0 2mm; }
+.meta { color: #444; margin-bottom: 6mm; }
+pre { background: #f4f4f4; border: 1px solid #ccc; padding: 3mm 4mm; font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 10.5pt; line-height: 1.45; white-space: pre-wrap; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; background: #f0f0f0; padding: 0 1mm; }
+pre code { background: none; padding: 0; }
+.note { background: #fff8e1; border-left: 4px solid #d9a400; padding: 3mm 4mm; margin: 4mm 0; }
+.task { background: #eef6ee; border-left: 4px solid #3a7d3a; padding: 3mm 4mm; margin: 4mm 0; }
+ol, ul { margin: 2mm 0 2mm 6mm; padding: 0; }
+li { margin-bottom: 1.5mm; }
+.small { font-size: 10pt; color: #444; }
+table { border-collapse: collapse; margin: 3mm 0; }
+td, th { border: 1px solid #bbb; padding: 1.5mm 3mm; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Занятие 2. Числа и арифметика</h1>
+<p class="meta">Python &amp; AI · вторник, 15 декабря 2026 · 60 минут: 15 мин теория, 30 мин код, 15 мин квиз в Telegram</p>
+
+<p>Сергей, вчера программа только выводила готовый текст. Сегодня она начнёт <strong>считать</strong>: складывать, делить, находить остаток и класть результат в переменные. Это маленький шаг, но именно из таких вычислений потом вырастут и анализ данных, и машинное обучение.</p>
+
+<h2>1. Два вида чисел: целые и дробные</h2>
+<p>В Python числа бывают двух основных видов:</p>
+<pre><code>lessons_total = 130      # целое число
+price = 19.99            # дробное число
+temperature = -3         # целое может быть отрицательным</code></pre>
+<ul>
+<li><code>130</code> — целое число. По-английски <em>integer</em>, коротко <code>int</code>.</li>
+<li><code>19.99</code> — дробное число. Дробная часть отделяется <strong>точкой</strong>, а не запятой. По-английски <em>floating point</em>, коротко <code>float</code>.</li>
+<li>Числа пишутся <strong>без кавычек</strong>. В кавычках <code>"130"</code> — это уже не число, а строка, то есть текст из трёх символов. С текстом арифметика работает иначе, об этом ниже.</li>
+</ul>
+<p>Проверить вид значения можно командой <code>type()</code> — она сообщает тип того, что передано в скобках:</p>
+<pre><code>print(type(130))       # &lt;class 'int'&gt;
+print(type(19.99))     # &lt;class 'float'&gt;
+print(type("130"))     # &lt;class 'str'&gt;  — str значит string, строка</code></pre>
+<p>Запоминать вывод наизусть не нужно. Главное — привыкнуть: у каждого значения есть тип, и Python обращается с ним по правилам этого типа.</p>
+
+<h2>2. Арифметические операции</h2>
+<table>
+<tr><th>Знак</th><th>Что делает</th><th>Пример</th><th>Результат</th></tr>
+<tr><td><code>+</code></td><td>сложение</td><td><code>7 + 3</code></td><td><code>10</code></td></tr>
+<tr><td><code>-</code></td><td>вычитание</td><td><code>7 - 3</code></td><td><code>4</code></td></tr>
+<tr><td><code>*</code></td><td>умножение</td><td><code>7 * 3</code></td><td><code>21</code></td></tr>
+<tr><td><code>/</code></td><td>обычное деление</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+<tr><td><code>//</code></td><td>деление нацело (целая часть)</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+<tr><td><code>%</code></td><td>остаток от деления</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+<tr><td><code>**</code></td><td>возведение в степень</td><td><code>2 ** 3</code></td><td><code>8</code></td></tr>
+</table>
+<p>Три вещи, которые стоит заметить сразу:</p>
+<ul>
+<li>Умножение — звёздочка <code>*</code>, а не <code>x</code>. Степень — две звёздочки <code>**</code>: <code>2 ** 3</code> значит «2 в третьей степени», то есть 2·2·2 = 8.</li>
+<li>Обычное деление <code>/</code> <strong>всегда даёт дробное число</strong>, даже если делится нацело: <code>10 / 2</code> даст <code>5.0</code>, а не <code>5</code>. Точка с нулём на конце — признак float.</li>
+<li><code>//</code> и <code>%</code> — пара. Если 17 конфет делить между 5 людьми поровну: <code>17 // 5</code> = 3 (каждому по 3), <code>17 % 5</code> = 2 (две конфеты останутся). Проверка: 3·5 + 2 = 17.</li>
+</ul>
+<p>Порядок действий — как в школе: сначала скобки, потом степень, потом умножение и деление, потом сложение и вычитание.</p>
+<pre><code>print(2 + 3 * 4)       # 14: сначала 3 * 4 = 12, потом 2 + 12
+print((2 + 3) * 4)     # 20: скобки меняют порядок</code></pre>
+<p>Если сомневаешься в порядке — ставь скобки. Это не ошибка, а хороший стиль: код читается яснее.</p>
+
+<h2>3. Вычисления и переменные</h2>
+<p>Самое полезное: результат вычисления можно положить в переменную и использовать дальше. Вспомни правило из вчерашнего урока: сначала вычисляется правая часть, потом результат кладётся в коробочку слева.</p>
+<pre><code>lessons_total = 130
+lessons_done = 2
+lessons_left = lessons_total - lessons_done
+print("Осталось занятий:", lessons_left)   # Осталось занятий: 128</code></pre>
+<p>Построчно: в <code>lessons_total</code> кладём 130; в <code>lessons_done</code> — 2; затем Python берёт значения из обеих коробочек, вычитает 130 − 2 и кладёт 128 в новую коробочку <code>lessons_left</code>. В <code>print()</code> текст и переменная разделены запятой, поэтому между ними появится пробел.</p>
+<p>Есть запись, которая поначалу выглядит странно, но встречается постоянно:</p>
+<pre><code>counter = 10
+counter = counter + 1
+print(counter)         # 11</code></pre>
+<p>Это не уравнение «counter равен counter плюс один» (такое невозможно), а команда: «возьми текущее значение counter (10), прибавь 1 и положи результат (11) обратно в counter». Сначала правая часть, потом присваивание — правило то же самое.</p>
+
+<div class="note"><strong>Почему 0.1 + 0.2 не равно 0.3.</strong> Попробуй в коде: <code>print(0.1 + 0.2)</code> — Python выведет <code>0.30000000000000004</code>. Это не баг Python: дробные числа хранятся в компьютере в двоичной системе, и 0.1 в ней записывается лишь приблизительно, как 1/3 в десятичной системе — 0.333… без конца. Маленькая погрешность всплывает в сумме. Вывод на будущее: деньги и точные величины нельзя бездумно считать через float — позже покажу, как с этим живут.</div>
+
+<h2>4. Плюс для строк — не сложение</h2>
+<p>Знак <code>+</code> работает и со строками, но делает другое — склеивает текст:</p>
+<pre><code>print("2" + "3")       # 23 — склеили два текста
+print(2 + 3)           # 5  — сложили два числа</code></pre>
+<p>А вот сложить строку с числом Python не даст:</p>
+<pre><code>print("Занятие " + 2)  # ошибка TypeError</code></pre>
+<p><code>TypeError</code> читается буквально: «ошибка типа» — нельзя складывать текст с числом. Поэтому для фраз с числами мы пока используем запятые в <code>print()</code>, как вчера: <code>print("Занятие", 2)</code>. Позже познакомимся с f-строками — удобным способом вставлять значения прямо в текст.</p>
+
+<h2>5. Задание на 30 минут</h2>
+<div class="task">
+<p>Открой стартовый файл <code>main.py</code> из папки занятия <code>month-01-advanced-python/lesson-02-numbers-and-arithmetic/</code>. Там каркас с подсказками. После каждого шага: сохрани (Ctrl+S) и запусти <code>python main.py</code>.</p>
+<ol>
+<li><strong>Шаг 1 (5 мин).</strong> Запусти файл как есть. Посмотри, что выводит <code>type()</code> для целого числа, дробного и строки.</li>
+<li><strong>Шаг 2 (7 мин).</strong> Посчитай, сколько занятий осталось: <code>lessons_total = 130</code>, <code>lessons_done = 2</code>, результат — в <code>lessons_left</code>. Выведи ровно так: <code>print("Осталось занятий:", lessons_left)</code>.</li>
+<li><strong>Шаг 3 (7 мин).</strong> Недельная нагрузка курса: 5 занятий по 60 минут. Создай переменные <code>lessons_per_week</code> и <code>minutes_per_lesson</code>, посчитай <code>minutes_per_week</code> умножением и <code>hours_per_week</code> делением на 60. Выведи обе величины с подписями «Минут в неделю:» и «Часов в неделю:». Заметь, что часы получатся дробными — почему, ты уже знаешь.</li>
+<li><strong>Шаг 4 (6 мин).</strong> Конфеты: 17 конфет, 5 человек. Через <code>//</code> и <code>%</code> посчитай, сколько конфет получит каждый и сколько останется. Выведи с подписями «Каждому по:» и «Останется:».</li>
+<li><strong>Шаг 5 (5 мин).</strong> Счётчик: создай <code>counter = 10</code>, затем дважды выполни <code>counter = counter + 1</code> и выведи результат с подписью «Счётчик:». Перед запуском предскажи, что получится, — и проверь себя.</li>
+</ol>
+<p><strong>Проверка:</strong> запусти <code>python -m unittest test_main</code> в папке занятия. Тест проверяет, что программа работает и в выводе есть ожидаемые результаты шагов 2–5. Если тест красный — прочитай его сообщение, там подсказка, какого результата не хватает.</p>
+<p><strong>Если застрял:</strong> подсказки — в комментариях стартового файла. Не получилось за 30 минут — напиши мне, на каком шаге остановился. Темп прежний: медленно и с пониманием.</p>
+</div>
+
+<h2>6. Что запомнить</h2>
+<ul>
+<li><code>130</code> — целое число (<code>int</code>), <code>19.99</code> — дробное (<code>float</code>, точка вместо запятой), <code>"130"</code> — строка. Тип проверяется через <code>type()</code>.</li>
+<li>Операции: <code>+ - * /</code>, плюс <code>//</code> (целая часть), <code>%</code> (остаток) и <code>**</code> (степень). Порядок — как в школе, скобки его меняют.</li>
+<li>Деление <code>/</code> всегда даёт float: <code>10 / 2</code> — это <code>5.0</code>.</li>
+<li><code>x = x + 1</code> — «возьми старое значение, прибавь и положи обратно».</li>
+<li><code>0.1 + 0.2</code> даёт <code>0.30000000000000004</code> из-за двоичного хранения дробей.</li>
+<li><code>"2" + "3"</code> склеивает текст в <code>23</code>; строку с числом складывать нельзя — <code>TypeError</code>.</li>
+</ul>
+<p class="small">Дальше: занятие 3 — строки подробнее и f-строки: как собирать аккуратные фразы из текста и значений. А сейчас — квиз из 10 вопросов в Telegram: 7 по сегодняшней теме и 3 на повторение вчерашней.</p>
+</body>
+</html>
